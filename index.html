@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мастерская Luxium — Казань, Журналистов 62 | AkzoNobel, ASPRO, KRAFFA</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --text: #182230;
+      --muted: #5f6c7b;
+      --accent: #1b365d;
+      --accent-hover: #122642;
+      --accent-soft: #eef3f9;
+      --hit: #d9480f;
+      --order: #0b7285;
+      --border: #e2e7ef;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(16, 24, 40, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Шапка */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    .topbar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-name { font-size: 18px; font-weight: 800; color: var(--accent); letter-spacing: 0.2px; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.18s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 8px 12px; font-size: 13px; }
+
+    /* Hero */
+    .hero { max-width: 1280px; margin: 22px auto 0; padding: 0 20px; }
+    .hero-box {
+      background: linear-gradient(135deg, #1b365d 0%, #274c82 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 34px 32px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 860px) { .hero-box { grid-template-columns: 1fr; padding: 24px 20px; } }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .hero-tag {
+      background: rgba(255,255,255,0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .hero h1 { font-size: clamp(23px, 3.2vw, 35px); line-height: 1.18; margin-bottom: 12px; }
+    .hero p { font-size: 15px; opacity: 0.92; max-width: 660px; }
+    .hero-side {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hero-side strong { color: #ffe066; }
+
+    /* Контейнер */
+    .container { max-width: 1280px; margin: 0 auto; padding: 26px 20px 60px; }
+
+    .brand-nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-tab {
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .brand-tab:hover { border-color: var(--accent); color: var(--accent); }
+    .brand-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .subfilters {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .cat-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .cat-pill.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .count-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    /* Секции категорий */
+    .category-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .category-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .category-header h2 { font-size: 20px; font-weight: 800; color: var(--accent); }
+    .category-meta { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 1080px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .category-section { padding: 16px; }
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: #c8d2e1; }
+    .card-img-wrap {
+      position: relative;
+      height: 185px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border-bottom: 1px solid #f0f3f7;
+    }
+    .card-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .card-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      border-radius: 10px;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 15px;
+      text-align: center;
+      padding: 10px;
+    }
+    .badge {
+      position: absolute;
+      top: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 6px;
+      color: #fff;
+    }
+    .badge-hit { left: 10px; background: var(--hit); }
+    .badge-order { right: 10px; background: var(--order); }
+
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card-brand { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.4px; }
+    .card-title { font-size: 15px; font-weight: 700; line-height: 1.3; }
+    .volumes-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+    .vol-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .card-note { font-size: 12px; color: var(--order); font-weight: 600; }
+    .card-desc { font-size: 13px; color: var(--muted); }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .more-link { font-size: 12px; font-weight: 700; color: var(--accent); }
+
+    /* Преимущества */
+    .section-title { font-size: 22px; font-weight: 800; color: var(--accent); margin: 36px 0 16px; }
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 820px) { .benefits { grid-template-columns: 1fr; } }
+    .benefit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .benefit-card h3 { font-size: 16px; color: var(--accent); margin-bottom: 6px; }
+    .benefit-card p { font-size: 14px; color: var(--muted); }
+
+    /* Контакты */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 40px 20px 28px;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+    }
+    @media (max-width: 760px) { .footer-inner { grid-template-columns: 1fr; } }
+    .footer-inner h2 { font-size: 22px; color: var(--accent); margin-bottom: 12px; }
+    .contact-row { font-size: 15px; margin-bottom: 8px; }
+    .map-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .disclaimer {
+      max-width: 1280px;
+      margin: 24px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Модальное окно */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 24, 40, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 18px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 0.9fr 1.4fr;
+      position: relative;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.28);
+    }
+    @media (max-width: 680px) { .modal { grid-template-columns: 1fr; } }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .modal-img {
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      min-height: 220px;
+    }
+    .modal-img img { max-width: 100%; max-height: 300px; object-fit: contain; }
+    .modal-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .modal-title { font-size: 21px; font-weight: 800; line-height: 1.25; }
+    .modal-desc { font-size: 14px; color: var(--muted); }
+    .specs-box {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .specs-box ul { padding-left: 18px; margin-top: 4px; }
+    .details-panel {
+      display: none;
+      background: #f9fbfe;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .details-panel.open { display: block; }
+    .details-panel h4 { font-size: 13px; font-weight: 800; color: var(--accent); margin: 12px 0 4px; }
+    .details-panel h4:first-child { margin-top: 0; }
+    .details-panel ul { padding-left: 18px; }
+    .tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 12.5px;
+    }
+    .tech-table td {
+      padding: 5px 6px;
+      border-bottom: 1px solid #e6ebf2;
+      vertical-align: top;
+    }
+    .tech-table td:first-child { color: var(--muted); width: 44%; }
+    .order-status {
+      font-size: 13px;
+      color: var(--order);
+      font-weight: 600;
+      min-height: 18px;
+    }
+    .modal-actions { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; padding-top: 12px; align-items: center; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="topbar">
+      <div>
+        <div class="brand-name">МАСТЕРСКАЯ LUXIUM • КАЗАНЬ • ЖУРНАЛИСТОВ 62</div>
+        <div class="brand-sub">Официальный дистрибьютор AkzoNobel • ТЦ «Уницентр», 1 этаж • 9:00–18:00 без выходных</div>
+      </div>
+      <div class="header-right">
+        <a class="btn btn-outline btn-sm" href="#contacts">Где на карте</a>
+        <a class="btn btn-primary btn-sm" href="tel:+79220443103">+7 922 044 31 03</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-box">
+      <div>
+        <div class="hero-tags">
+          <span class="hero-tag">Официальный дистрибьютор AkzoNobel</span>
+          <span class="hero-tag">Склады по всей России</span>
+          <span class="hero-tag">Ежемесячные скидки 15–20%</span>
+          <span class="hero-tag">Пробники: 1 л на 2–4 оттенка</span>
+        </div>
+        <h1>Профессиональные краски, эмали, деревозащита, пены и оборудование ASPRO</h1>
+        <p>Ознакомительный каталог филиала в Казани. Опытные продавцы помогут подобрать материалы под ваши задачи. Делаем пробники: покупаете банку 1 л и делим её на 2–4 оттенка.</p>
+      </div>
+      <div class="hero-side">
+        <div><strong>Нашли дешевле?</strong> Покажите предложение конкурента — сделаем вам выгоднее.</div>
+        <div><strong>Постоянным клиентам:</strong> индивидуальные скидки и условия под объект.</div>
+        <div><strong>Колеровка:</strong> стоимость зависит от выбранного цвета — уточняйте у продавца.</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="catalog">
+    <nav class="brand-nav" id="brandNav">
+      <button class="brand-tab active" data-brand="all">Все бренды</button>
+      <button class="brand-tab" data-brand="Luxium">Luxium (by Dulux)</button>
+      <button class="brand-tab" data-brand="Masterline">Masterline (by Marshall)</button>
+      <button class="brand-tab" data-brand="Topgrade">Topgrade (by Hammerite)</button>
+      <button class="brand-tab" data-brand="Omnitex">Omnitex (by Pinotex)</button>
+      <button class="brand-tab" data-brand="ASPRO">ASPRO (оборудование)</button>
+      <button class="brand-tab" data-brand="KRAFFA">KRAFFA (пены)</button>
+    </nav>
+
+    <div class="subfilters">
+      <div class="cat-pills" id="catPills"></div>
+      <div class="count-label" id="countLabel">Показано: 0</div>
+    </div>
+
+    <div id="catalogSections"></div>
+
+    <h2 class="section-title">Почему выбирают «Мастерскую Luxium»</h2>
+    <section class="benefits">
+      <div class="benefit-card">
+        <h3>Опытные консультанты и пробники</h3>
+        <p>Выясняем нюансы основания, света и нагрузки перед подбором. Можем разделить банку 1 л на 2–4 оттенка для примерки на стене.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Скидки и гарантия лучшей цены</h3>
+        <p>Каждый месяц скидки 15–20%, индивидуальные условия постоянным клиентам. Нашли дешевле — сделаем ещё выгоднее.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Склады по всей России</h3>
+        <p>Официальные поставки AkzoNobel, оборудование ASPRO (под заказ) и монтажные пены KRAFFA.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="footer-inner">
+      <div>
+        <h2>Магазин в Казани</h2>
+        <p class="contact-row"><strong>Адрес:</strong> г. Казань, ул. Журналистов, 62, ТЦ «Уницентр», 1 этаж</p>
+        <p class="contact-row"><strong>Режим работы:</strong> с 9:00 до 18:00 без выходных</p>
+        <p class="contact-row"><strong>Телефон:</strong> <a href="tel:+79220443103">+7 922 044 31 03</a></p>
+        <p class="contact-row"><strong>Email:</strong> <a href="mailto:kzn01@luxium.shop">kzn01@luxium.shop</a></p>
+        <p class="contact-row"><strong>Пробники:</strong> делим банку 1 л на 2–4 оттенка.</p>
+      </div>
+      <div>
+        <h2>Где на карте</h2>
+        <p class="contact-row">Постройте маршрут до ТЦ «Уницентр» в удобном навигаторе:</p>
+        <div class="map-btns">
+          <a class="btn btn-primary" href="https://yandex.ru/maps/-/CXxuBYk~" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a class="btn btn-outline" href="https://go.2gis.com/krZ46" target="_blank" rel="noopener">2ГИС</a>
+        </div>
+      </div>
+    </div>
+    <p class="disclaimer">Ознакомительный каталог филиала. Не является публичной офертой (ст. 437 ГК РФ). Условия скидок и колеровки уточняйте у продавцов.</p>
+  </footer>
+
+  <!-- Модальное окно -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">&times;</button>
+      <div class="modal-img" id="modalImgWrap"></div>
+      <div class="modal-body">
+        <span class="card-brand" id="modalBrand"></span>
+        <span class="card-cat" id="modalCat"></span>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="specs-box" id="modalSpecs"></div>
+        <div class="details-panel" id="modalDetails"></div>
+        <div class="order-status" id="orderStatus"></div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" type="button" id="toggleDetailsBtn">Подробнее</button>
+          <button class="btn btn-outline" type="button" id="orderCallBtn" style="display:none;">Заказать по телефону</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SHOP_PHONE = "+7 922 044 31 03";
+
+    const PRODUCTS = [
+      // ==================== LUXIUM (by Dulux) ====================
+      { brand: "Luxium", cat: "Подготовка поверхности", title: "Luxium Bindo Base", file: "images/BindoBase.jpg", volumes: ["2,5 л", "9 л"], tintable: false, desc: "Грунтовка глубокого проникновения для наружных и внутренних работ.", specs: ["Расход: 18–20 м²/л", "Межслойная сушка: 1–2 часа"], details: { overview: "Универсальная концентрированная грунтовка глубокого проникновения на водной основе. Входит в систему покрытий Luxium (Dulux) Professional Bindo.", application: ["Наружные и внутренние работы", "Бетон, штукатурка, кирпич, гипсокартон, ранее окрашенные основания"], usage: ["Концентрат: для слабой и средней впитываемости разбавляется водой 1:1"], tech: [["Связующее", "Дисперсия акрилового сополимера"], ["Сухой остаток", "≈ 10%"], ["Плотность", "≈ 1,00 кг/л"]] } },
+      { brand: "Luxium", cat: "Интерьерные", title: "Luxium Bindo 2", file: "images/Bindo2.jpg", volumes: ["1 л", "2,5 л", "4,5 л", "9 л"], tintable: true, desc: "Глубокоматовая белоснежная краска для потолков и стен в сухих помещениях.", specs: ["Расход: до 11 м²/л", "Степень блеска: 2 (глубокоматовая)"], details: { overview: "Глубокоматовая водно-дисперсионная краска повышенной белизны. Тиксотропная, знак Fresh Air.", application: ["Потолки и стены в помещениях с умеренной влажностью и нагрузкой"], tech: [["Сухой остаток", "49%"], ["Плотность", "≈ 1,4 кг/л"]] } },
+      { brand: "Luxium", cat: "Интерьерные", title: "Luxium Bindo 3", file: "images/Bindo3.jpg", volumes: ["1 л", "2,5 л", "4,5 л", "9 л"], tintable: true, desc: "Глубокоматовая краска для стен и потолков с умеренной нагрузкой.", specs: ["Расход: до 14 м²/л", "Степень блеска: 3 (глубокоматовая)"], details: { overview: "Антибликовое покрытие, маскирующее мелкие дефекты. Базы: BW, BC.", application: ["Спальни, гостиные, детские, кабинеты"], tech: [["Сухой остаток", "≈ 56%"], ["Плотность", "≈ 1,484 кг/л (BW); ≈ 1,261 кг/л (BC)"]] } },
+      { brand: "Luxium", cat: "Интерьерные", title: "Luxium Bindo 7", file: "images/Bindo7.jpg", badge: "ХИТ", volumes: ["1 л", "2,5 л", "4,5 л", "9 л"], tintable: true, desc: "Экстрапрочная матовая краска, особо стойкая к мытью.", specs: ["Расход: до 14 м²/л", "Степень блеска: 7 (матовая)"], details: { overview: "Экстрапрочная матовая краска со сроком службы не менее 15 лет. Стойкая к дезрастворам и уайт-спириту.", application: ["Гостиные, коридоры, офисы, школы, медучреждения"], tech: [["Сухой остаток", "≈ 49%"], ["Базы", "BW, BC"]] } },
+      { brand: "Luxium", cat: "Интерьерные", title: "Luxium Bindo 20", file: "images/Bindo20.jpg", volumes: ["1 л", "2,5 л"], tintable: true, desc: "Полуматовая антибактериальная краска для влажных помещений.", specs: ["Расход: до 14 м²/л", "Степень блеска: 20 (полуматовая)"], details: { overview: "Содержит ионы серебра и добавку против грибка и водорослей.", application: ["Кухни, ванные комнаты, санузлы"], tech: [["Сухой остаток", "≈ 50%"], ["Базы", "BW, BC"]] } },
+      { brand: "Luxium", cat: "Интерьерные", title: "Luxium Bindo 40", file: "images/Bindo40.jpg", volumes: ["1 л", "2,5 л", "4,5 л"], tintable: true, desc: "Полуглянцевая сверхстойкая краска для интерьеров, гаражей и паркингов.", specs: ["Расход: до 14 м²/л", "Степень блеска: 40 (полуглянцевая)"], details: { overview: "Устойчива к перепадам температур, конденсату и плесени.", application: ["Интерьеры с повышенной нагрузкой, гаражи, балконы, паркинги"], tech: [["База", "BW"], ["Сухой остаток", "≈ 46%"]] } },
+      { brand: "Luxium", cat: "Интерьерные", title: "Luxium Bindo Expert", file: "images/BindoExpert", badge: "ХИТ", volumes: ["1 л", "2,5 л", "9 л"], tintable: true, desc: "Профессиональная глубокоматовая краска с ионами серебра, готова к безвоздушному распылению.", specs: ["Расход: до 14 м²/л", "Класс пожарной опасности КМ1"], details: { overview: "Готова к безвоздушному распылению без разбавления водой (Ready to Spray).", application: ["Крупные коммерческие, жилые и медицинские объекты"], tech: [["Сухой остаток", "60% (BW); 45% (BC)"], ["Класс", "КМ1"]] } },
+      { brand: "Luxium", cat: "Интерьерные", title: "Luxium Bindo Негорючая КМ-0", file: "images/BindoNegorych.webp", volumes: ["9 л"], tintable: true, desc: "Глубокоматовая силикатная краска класса НГ для путей эвакуации.", specs: ["Расход: до 10 м²/л", "Степень блеска: 3"], details: { overview: "Силикатная краска на водной основе (калиевое жидкое стекло). Класс пожарной опасности НГ.", application: ["Пути эвакуации, объекты с повышенными требованиями пожарной безопасности"], tech: [["Сухой остаток", "49%"], ["Срок хранения", "1 год"]] } },
+      { brand: "Luxium", cat: "Интерьерные", title: "Luxium Ultra Resist Гостиные и Офисы", file: "images/URgostin.webp", volumes: ["1 л", "2,5 л", "5 л", "9 л"], tintable: true, desc: "Ультрастойкая матовая краска с воском («эффект лотоса»).", specs: ["Расход: до 12 м²/л", "Степень блеска: 7 (матовая)"], details: { overview: "Усилена воском, защищающим от грязи, влаги, царапин и ударов.", application: ["Офисы, коридоры, прихожие, рестораны, отели"], tech: [["Сухой остаток", "≈ 60%"], ["Базы", "BW, BC"]] } },
+      { brand: "Luxium", cat: "Интерьерные", title: "Luxium Ultra Resist Кухня и Ванная", file: "images/URkuhnya.jpg", volumes: ["1 л", "2,5 л", "5 л", "9 л"], tintable: true, desc: "Ультрастойкая краска с защитой от пара, жира, плесени и грибка.", specs: ["Расход: до 12–15 м²/л", "Степень блеска: 7 / 20"], details: { overview: "Воск и биозащитные добавки создают «эффект лотоса».", application: ["Кухни, душевые, ванные комнаты, прачечные"], tech: [["Базы", "BW, BC"]] } },
+      { brand: "Luxium", cat: "Интерьерные", title: "Luxium ОБОИ", file: "images/Oboi.webp", volumes: ["2,5 л", "9 л"], tintable: true, desc: "Матовая краска для любых типов обоев, сохраняет фактуру.", specs: ["Расход: до 12 м²/л", "Степень блеска: 7"], details: { overview: "Подходит для обоев под покраску и других типов обоев.", application: ["Спальни, гостиные, кабинеты"], tech: [["Базы", "BW, BC"]] } },
+      { brand: "Luxium", cat: "Интерьерные", title: "Luxium 3D White", file: "images/3dwhite.jpg", volumes: ["1 л", "2,5 л", "4,5 л", "9 л"], tintable: true, desc: "Краска с частицами мрамора и оптическим отбеливателем.", specs: ["Расход: до 13 м²/л", "Степень блеска: 7"], details: { overview: "Усиливает рассеивание света для визуального расширения пространства.", tech: [["Цвет / база", "Белый / BW"]] } },
+      { brand: "Luxium", cat: "Интерьерные", title: "Luxium Vinyl Extra Matt", file: "images/Vinyl.png", volumes: ["1 л", "2,5 л", "4,5 л", "9 л"], tintable: true, desc: "Глубокоматовая краска с мрамором тонкого помола и ионами серебра.", specs: ["Расход: до 17 м²/л", "Степень блеска: 3 (глубокоматовая)"], details: { overview: "Абсолютно матовое покрытие без бликов с антибактериальной добавкой.", tech: [["Базы", "BW, BC"]] } },
+      { brand: "Luxium", cat: "Интерьерные", title: "Luxium Diamond Extra Matt", file: "images/Extramatt.webp", volumes: ["1 л", "2,5 л", "4,5 л", "9 л"], tintable: true, desc: "Глубокоматовая краска с технологией «Алмазная прочность».", specs: ["Расход: до 16 м²/л", "Степень блеска: 3 (глубокоматовая)"], details: { overview: "В 10 раз прочнее обычных интерьерных красок Luxium, срок службы до 25 лет.", tech: [["Базы", "BW, BC"]] } },
+      { brand: "Luxium", cat: "Интерьерные", title: "Luxium Diamond", file: "images/DiamondMatt.webp", volumes: ["1 л", "2,5 л", "4,5 л", "9 л"], tintable: true, desc: "Матовая краска повышенной износостойкости для стен и потолков.", specs: ["Расход: до 16 м²/л", "Степень блеска: 7 (матовая)"], details: { overview: "Экологичность водной краски и прочность по технологии Diamond.", tech: [["Базы", "BW, BC"]] } },
+      { brand: "Luxium", cat: "Интерьерные", title: "Luxium Diamond Max Protect", file: "images/MaxProtect.jpg", volumes: ["1 л", "2,5 л", "4,5 л", "9 л"], tintable: true, desc: "Особо прочная матовая краска с технологией Anti Mark.", specs: ["Расход: до 16 м²/л", "Степень блеска: 6 (матовая)"], details: { overview: "Защищает стены от следов мягкого пластика и резины.", tech: [["Базы", "BW, BC"]] } },
+      { brand: "Luxium", cat: "Фасадные", title: "Luxium Bindo Фасадная", file: "images/BindoFacade.webp", volumes: ["1 л", "2,5 л", "4,5 л", "9 л"], tintable: true, desc: "Глубокоматовая водоотталкивающая краска для минеральных фасадов.", specs: ["Расход: до 12 м²/л", "Срок службы: до 12 лет"], details: { overview: "Защита от высолов, грибка и водорослей.", tech: [["Базы", "BW, BC"]] } },
+      { brand: "Luxium", cat: "Фасадные", title: "Luxium Diamond Фасадная Гладкая", file: "images/DiamondFacad.webp", volumes: ["1 л", "2,5 л", "4,5 л", "9 л"], tintable: true, desc: "Матовая атмосферостойкая краска для минеральных и деревянных фасадов.", specs: ["Расход: до 16 м²/л", "Срок службы: до 25 лет"], details: { overview: "Дышащее покрытие, испытано от −50 °C до +50 °C.", tech: [["Базы", "BW, BC"]] } },
+      { brand: "Luxium", cat: "Эмали", title: "Luxium Мебель и Дерево", file: "images/MebelDerevo.jpg", volumes: ["0,75 л", "2 л"], tintable: true, desc: "Матовая износостойкая краска 2 в 1 для дерева, ЛДСП, МДФ.", specs: ["Расход: до 12 м²/л", "Степень блеска: 10"], details: { overview: "Водная основа без запаха, 2 в 1 (грунт + краска).", tech: [["Базы", "BW, BC"]] } },
+      { brand: "Luxium", cat: "Эмали", title: "Luxium Полы и Лестницы", file: "images/polyandlestnitsy.webp", volumes: ["0,75 л", "2 л", "9 л"], tintable: true, desc: "Полуглянцевая сверхпрочная краска 2 в 1 для полов и лестниц.", specs: ["Расход: до 12 м²/л", "Степень блеска: 40"], details: { overview: "Сверхпрочное покрытие 2 в 1, подходит для тёплых полов (до +50 °C).", tech: [["Базы", "BW, BC"]] } },
+      { brand: "Luxium", cat: "Эмали", title: "Luxium Окна и Двери", file: "images/oknaanddveri.png", volumes: ["0,75 л"], tintable: true, desc: "Полуматовая краска 2 в 1 для окон, дверей и пластика.", specs: ["Расход: до 12 м²/л", "Степень блеска: 30"], details: { overview: "Устойчива к УФ-излучению и перепадам температур.", tech: [["Базы", "BW, BC"]] } },
+
+      // ==================== MASTERLINE (by Marshall) ====================
+      { brand: "Masterline", cat: "Подготовка поверхности", title: "Masterline Export Base", file: "images/masterlineexportBASE.jpg", volumes: ["2,5 л", "10 л"], tintable: false, desc: "Акриловая грунтовка глубокого проникновения.", specs: ["Расход: до 10 м²/л"], details: { overview: "Грунтовка системы Masterline Export." } },
+      { brand: "Masterline", cat: "Интерьерные", title: "Masterline Maestro Белый Потолок Люкс", file: "images/masterline_bely_potolok.webp", volumes: ["2,5 л", "9 л"], tintable: false, desc: "Глубокоматовая белоснежная краска для потолков и стен.", specs: ["Расход: до 9 м²/л"], details: { overview: "Белоснежная глубокоматовая краска для экономичного ремонта." } },
+      { brand: "Masterline", cat: "Интерьерные", title: "Masterline Maestro Интерьерная фантазия", file: "images/maestro_gostin.webp", volumes: ["2,5 л", "9 л"], tintable: true, desc: "Глубокоматовая краска для спален, гостиных и кабинетов.", specs: ["Расход: до 9 м²/л"], details: { overview: "Устойчива к влажной уборке без моющих средств." } },
+      { brand: "Masterline", cat: "Интерьерные", title: "Masterline Export 2", file: "images/export2.webp", volumes: ["0,9 л", "2,5 л", "4,5 л", "9 л"], tintable: true, desc: "Глубокоматовая моющаяся латексная краска.", specs: ["Расход: до 12 м²/л", "Степень блеска: 2"], details: { overview: "Тиксотропная формула без брызг и потёков." } },
+      { brand: "Masterline", cat: "Интерьерные", title: "Masterline Export 7", file: "images/export7.png", badge: "ХИТ", volumes: ["0,9 л", "2,5 л", "4,5 л", "9 л"], tintable: true, desc: "Особо прочная матовая латексная краска.", specs: ["Расход: до 12 м²/л", "Степень блеска: 7"], details: { overview: "Подчёркивает фактуру обоев, лепнины и штукатурки." } },
+      { brand: "Masterline", cat: "Интерьерные", title: "Masterline Export Кухни и Ванные", file: "images/masterlinekuhnyaandvannaya", volumes: ["0,9 л", "2,5 л", "4,5 л", "9 л"], tintable: true, desc: "Матовая влагостойкая краска для влажных помещений.", specs: ["Расход: до 8 м²/л", "Степень блеска: 10"], details: { overview: "Устойчива к воздействию пара и конденсату." } },
+      { brand: "Masterline", cat: "Фасадные", title: "Masterline Akrikor Структурная", file: "images/streukturnaya.jpg", volumes: ["4,5 л", "9 л"], tintable: true, desc: "Структурная акриловая краска с мраморной крошкой.", specs: ["Расход: до 5 м²/л"], details: { overview: "Скрывает мелкие дефекты, сколы и трещины. До 12 лет." } },
+      { brand: "Masterline", cat: "Фасадные", title: "Masterline Maestro Фасадная Акриловая", file: "images/masetroFacade.jpg", volumes: ["1 л", "2,5 л", "4,5 л", "9 л"], tintable: true, desc: "Глубокоматовая паропроницаемая краска для фасадов.", specs: ["Расход: до 10 м²/л"], details: { overview: "Защита фасада от снега, дождя и солнца до 10 лет." } },
+      { brand: "Masterline", cat: "Фасадные", title: "Masterline Фасад +", file: "images/facadeplus.webp", volumes: ["1 л", "2,5 л", "4,5 л", "9 л"], tintable: true, desc: "Глубокоматовая краска для минеральных фасадов.", specs: ["Расход: до 9 м²/л"], details: { overview: "Атмосферостойкая краска для фасадов и неотапливаемых помещений." } },
+      { brand: "Masterline", cat: "Фасадные", title: "Masterline Akrikor Фасадная силикон-акриловая", file: "images/siliconakryl.jpg", volumes: ["1 л", "2,5 л", "4,5 л", "9 л"], tintable: true, desc: "Матовая фасадная краска, усиленная силиконом.", specs: ["Расход: до 10 м²/л"], details: { overview: "Защита до 15 лет, высокая паропроницаемость." } },
+      { brand: "Masterline", cat: "Эмали универсальные", title: "Masterline Стойкий цвет", file: "images/stoykiisvet.webp", volumes: ["0,75 л", "2 л", "5 л"], tintable: false, note: "Готовые цвета", desc: "Универсальная эмаль в готовых цветах.", specs: ["Формат: готовые цвета"], details: { overview: "Поставляется в готовых оттенках." } },
+      { brand: "Masterline", cat: "Эмали антикоррозионные", title: "Masterline Anticorr 3 в 1", file: "images/3v1anticor.webp", volumes: ["0,75 л", "2 л", "5 л"], tintable: false, note: "Готовые цвета", desc: "Глянцевая грунт-эмаль по металлу прямо на ржавчину.", specs: ["15 готовых цветов"], details: { overview: "Грунт, эмаль и ингибитор коррозии." } },
+      { brand: "Masterline", cat: "Эмали антикоррозионные", title: "Masterline Anticorr Aqua", file: "images/anitcorraqua.webp", volumes: ["0,5 л", "2 л"], tintable: true, note: "Под колеровку", desc: "Полуглянцевая грунт-эмаль по металлу 3 в 1 на водной основе.", specs: ["Расход: до 6 м²/л"], details: { overview: "На водной основе, без резкого запаха." } },
+      { brand: "Masterline", cat: "Пропитки по дереву", title: "Masterline Protex", file: "images/PROTEX.webp", volumes: ["0,9 л", "2,5 л", "9 л"], tintable: true, note: "Готовые цвета и под колеровку", desc: "Защитная полуматовая пропитка для древесины.", specs: ["Срок защиты: до 7 лет"], details: { overview: "Готовые цвета и колеровка базы CLR." } },
+
+      // ==================== TOPGRADE (by Hammerite) ====================
+      { brand: "Topgrade", cat: "Эмали антикоррозионные", title: "Topgrade Краска для металла Интерьерная", file: "images/pogradeinterior.png", volumes: ["0,5 л", "1 л"], tintable: true, desc: "Быстросохнущая интерьерная краска 2 в 1 по металлу и радиаторам.", specs: ["Термостойкость: до 100 °C"], details: { overview: "Гладкая полуматовая краска для внутренних работ." } },
+      { brand: "Topgrade", cat: "Эмали антикоррозионные", title: "Topgrade Краска для металла", file: "images/3v1topgrade.webp", badge: "ХИТ", volumes: ["0,75 л", "2 л", "5 л"], tintable: false, note: "Глянцевые и молотковые варианты", desc: "Формула 3 в 1 прямо на ржавчину. Доступны глянцевые и молотковые покрытия.", specs: ["Защита: до 14 лет"], details: { overview: "Технология Dual Tech, 15 готовых цветов." } },
+      { brand: "Topgrade", cat: "Растворители", title: "Растворитель и очиститель краски Topgrade", file: "images/rasbaviteltopgrade.webp", volumes: ["0,5 л", "1 л"], tintable: false, desc: "Растворитель и обезжириватель для составов Topgrade.", specs: ["Для подготовки металла и очистки инструмента"], details: { overview: "Обезжиривание, разбавление и промывка инструмента." } },
+
+      // ==================== OMNITEX (by Pinotex) ====================
+      { brand: "Omnitex", cat: "Подготовка поверхности", title: "Omnitex Base", file: "images/OmnitexBase.jpg", volumes: ["1 л", "2,5 л", "9 л"], tintable: false, desc: "Грунтовочный антисептик глубокого проникновения.", specs: ["Для подготовки древесины"], details: { overview: "Базовый антисептический грунт линейки Omnitex." } },
+      { brand: "Omnitex", cat: "Кроющие антисептики", title: "Omnitex Extreme One", file: "images/extremeone.webp", badge: "ХИТ", volumes: ["1 л", "2,5 л", "9 л"], tintable: true, desc: "Кроющий антисептик повышенной стойкости с технологией самоочистки.", specs: ["До 25 лет защиты"], details: { overview: "Сверхпрочная краска на акриловой основе." } },
+      { brand: "Omnitex", cat: "Кроющие антисептики", title: "Omnitex Original", file: "images/original.jpg", volumes: ["1 л", "2,5 л", "9 л"], tintable: true, desc: "Кроющая декоративная пропитка для дачных строений.", specs: ["До 8 лет защиты"], details: { overview: "Паропроницаемое покрытие с воском." } },
+      { brand: "Omnitex", cat: "Антисептики на водной основе", title: "Omnitex Extreme", file: "images/extreme.jpg", volumes: ["1 л", "2,5 л", "9 л"], tintable: true, desc: "Водный антисептик для усиленной защиты дерева.", specs: ["Водная основа"], details: { overview: "Антисептик на водной основе." } },
+      { brand: "Omnitex", cat: "Антисептики на водной основе", title: "Omnitex Classic Plus", file: "images/classplus.webp", volumes: ["1 л", "2,5 л", "9 л"], tintable: true, desc: "Классический защитный антисептик на водной основе.", specs: ["Водная основа"], details: { overview: "Защитный состав на водной основе." } },
+      { brand: "Omnitex", cat: "Антисептики на водной основе", title: "Omnitex Universal", file: "images/universal.webp", volumes: ["1 л", "2,5 л", "9 л"], tintable: true, desc: "Универсальный антисептик на водной основе.", specs: ["Водная основа"], details: { overview: "Универсальный антисептик на водной основе." } },
+      { brand: "Omnitex", cat: "Антисептики на алкидной основе", title: "Omnitex Classic S", file: "images/classic-s.webp", volumes: ["1 л", "2,5 л", "9 л"], tintable: true, desc: "Алкидный антисептик для глубокой пропитки.", specs: ["Алкидная основа"], details: { overview: "Антисептик на алкидной основе." } },
+      { brand: "Omnitex", cat: "Антисептики на алкидной основе", title: "Omnitex Ultra", file: "images/ultra.webp", badge: "ХИТ", volumes: ["1 л", "2,5 л", "9 л"], tintable: true, desc: "Алкидный антисептик с УФ-фильтром.", specs: ["Алкидная основа"], details: { overview: "Популярный алкидный антисептик." } },
+      { brand: "Omnitex", cat: "Масла", title: "Omnitex Terrace Oil UV", file: "images/terraceoil.webp", volumes: ["1 л", "2,5 л", "9 л"], tintable: true, desc: "Террасное масло с УФ-фильтром.", specs: ["Для настилов и мебели"], details: { overview: "Масло для террас и садовой мебели." } },
+      { brand: "Omnitex", cat: "Масла", title: "Omnitex Interior Oil", file: "images/interioroil.jpg", volumes: ["1 л", "2,5 л", "9 л"], tintable: true, desc: "Интерьерное масло для дерева.", specs: ["Для внутренних работ"], details: { overview: "Масло для декоративной отделки внутри помещений." } },
+      { brand: "Omnitex", cat: "Составы для бань и саун", title: "Omnitex Lacker Sauna", file: "images/lackersauna.jpg", volumes: ["1 л", "2,5 л"], tintable: false, desc: "Термостойкий состав для бань и саун.", specs: ["Для парных и моечных"], details: { overview: "Состав для бань и саун." } },
+      { brand: "Omnitex", cat: "Лаки", title: "Omnitex Lacker Aqua", file: "images/lackeraqua.webp", volumes: ["1 л", "2,5 л", "9 л"], tintable: false, note: "Глянцевый и матовый варианты", desc: "Интерьерный лак на водной основе.", specs: ["Варианты: глянцевый и матовый"], details: { overview: "Водный лак для дерева." } },
+      { brand: "Omnitex", cat: "Лаки", title: "Omnitex Паркетный лак", file: "images/parkett.jpg", volumes: ["0,75 л", "2 л"], tintable: false, note: "Матовый, полуматовый, глянцевый", desc: "Износостойкий лак для паркета и лестниц.", specs: ["Варианты: матовый, полуматовый, глянцевый"], details: { overview: "Лак для паркета и лестниц." } },
+      { brand: "Omnitex", cat: "Лаки", title: "Omnitex Яхтный лак", file: "images/yacht.webp", volumes: ["0,75 л", "2 л"], tintable: false, note: "Матовый, полуматовый, глянцевый", desc: "Особо стойкий лак для дерева.", specs: ["Варианты: матовый, полуматовый, глянцевый"], details: { overview: "Влагостойкий лак для дерева." } },
+
+      // ==================== ASPRO (ПОД ЗАКАЗ) ====================
+      { brand: "ASPRO", cat: "Окрасочные аппараты", title: "ASPRO-7200 MAX® Окрасочный агрегат", file: "images/aspro7200max.png", orderOnly: true, tintable: false, note: "Только под заказ", desc: "Поршневой агрегат для густых составов и шпатлёвок.", specs: ["Мощность: 4000 Вт", "Давление: 230 Бар", "Производительность: 7,2 л/мин"], details: { overview: "Модель ASPRO-7200 MAX®, макс. сопло 0,037\", вес нетто/брутто 57/85 кг, размер 62×57×84 см.", kit: ["Шланг ВД 15 м 1/2\"", "Краскораспылитель для шпатлёвки ASPRO® арт.100496", "Поводок, вертлюг, удлинитель 0,75 м, сопло, адаптеры, гарантия 1 год"] } },
+      { brand: "ASPRO", cat: "Окрасочные аппараты", title: "ASPRO-3900® Окрасочный агрегат", file: "images/aspro3900.jpg", orderOnly: true, tintable: false, note: "Только под заказ", desc: "Поршневой аппарат для крупных объектов.", specs: ["Мощность: 2500 Вт", "Давление: 227 Бар", "Производительность: 3,9 л/мин"], details: { overview: "Модель ASPRO-3900®, макс. сопло 0,031\", вес нетто/брутто 50/63 кг." } },
+      { brand: "ASPRO", cat: "Окрасочные аппараты", title: "ASPRO-2700® Окрасочный агрегат", file: "images/aspro-2700.jpg", orderOnly: true, tintable: false, note: "Только под заказ", desc: "Универсальный поршневой аппарат.", specs: ["Мощность: 1500 Вт", "Давление: 220 Бар", "Производительность: 2,7 л/мин"], details: { overview: "Модель ASPRO-2700®, макс. сопло 0,023\", вес нетто/брутто 22/25 кг." } },
+      { brand: "ASPRO", cat: "Окрасочные аппараты", title: "ASPRO-2100® Окрасочный агрегат", file: "images/aspro2100.jpg", orderOnly: true, tintable: false, note: "Только под заказ", desc: "Компактный поршневой аппарат.", specs: ["Мощность: 1000 Вт", "Давление: 220 Бар", "Производительность: 2,0 л/мин"], details: { overview: "Модель ASPRO-2100®, макс. сопло 0,019\", вес нетто/брутто 17,5/21 кг." } },
+      { brand: "ASPRO", cat: "Окрасочные аппараты", title: "ASPRO-1800® Окрасочный агрегат", file: "images/aspro1800.jpg", orderOnly: true, tintable: false, note: "Только под заказ", desc: "Лёгкий поршневой краскораспылитель.", specs: ["Мощность: 900 Вт", "Давление: 200 Бар", "Производительность: 1,8 л/мин"], details: { overview: "Модель ASPRO-1800®, макс. сопло 0,017\", вес нетто/брутто 10/12 кг." } },
+      { brand: "ASPRO", cat: "Шлифовальные машины", title: "ASPRO-C6® Шлифовальная машинка (жираф)", file: "images/asproc6.jpg", orderOnly: true, tintable: false, note: "Только под заказ", desc: "Для шлифовки потолков и стен.", specs: ["Мощность: 750 Вт", "Круг: 225 мм", "Обороты: 1000–1850 об/мин"], details: { overview: "Ручка 110–180 см, сумка-пылесборник, вес нетто/брутто 4,7/10,48 кг." } },
+      { brand: "ASPRO", cat: "Шлифовальные машины", title: "ASPRO-D1® Шлифмашинка эксцентриковая", file: "images/asprod1.jpg", orderOnly: true, tintable: false, note: "Только под заказ", desc: "Эксцентриковая шлифовальная машина.", specs: ["Мощность: 400 Вт", "Орбита: 5 мм", "Диск: 150 мм"], details: { overview: "7 передач (4000–10000 об/мин), вес нетто/брутто 1,0/1,2 кг." } },
+      { brand: "ASPRO", cat: "Шлифовальные машины", title: "ASPRO-C6® Шлифовальная машинка (жираф) с подсветкой", file: "images/aspro-c6.jpg", orderOnly: true, tintable: false, note: "Только под заказ", desc: "«Жираф» с подсветкой для выравнивания стен и потолков.", specs: ["Мощность: 750 Вт", "Круг: 225 мм", "Вес: 4,7 кг"], details: { overview: "С подсветкой, ручка 110–180 см." } },
+      { brand: "ASPRO", cat: "Профессиональные пылесосы", title: "Пылесос строительный ASPRO-VC2®", file: "images/asprovc-2.jpg", orderOnly: true, tintable: false, note: "Только под заказ", desc: "Строительный пылесос с автоочисткой фильтра каждые 25 сек.", specs: ["Мощность: 1600 Вт", "Разрежение: >19 кПа", "Бак: 30 л"], details: { overview: "HEPA-фильтр, кабель 5 м, шум <78 дБ, вес 26 кг." } },
+      { brand: "ASPRO", cat: "Сопла-форсунки краскопультов", title: "ASPRO®-515 Сопло (форсунка)", file: "images/soplo515.jpg", orderOnly: true, tintable: false, note: "Только под заказ", desc: "Угол распыления 50°, диаметр 0,015\".", specs: ["Вес брутто: 0,043 кг"], details: { overview: "5 — угол 50°, 15 — диаметр отверстия в миллидюймах." } },
+      { brand: "ASPRO", cat: "Сопла-форсунки краскопультов", title: "ASPRO®-413 Сопло (форсунка)", file: "images/soplo413.jpg", orderOnly: true, tintable: false, note: "Только под заказ", desc: "Угол распыления 40°, диаметр 0,013\".", specs: ["Вес брутто: 0,043 кг"], details: { overview: "Форсунка для краскопульта ASPRO®." } },
+      { brand: "ASPRO", cat: "Сопла-форсунки краскопультов", title: "ASPRO®-519 Сопло (форсунка)", file: "images/soplo519.jpg", orderOnly: true, tintable: false, note: "Только под заказ", desc: "Угол распыления 50°, диаметр 0,019\".", specs: ["Вес брутто: 0,043 кг"], details: { overview: "Форсунка для краскопульта ASPRO®." } },
+
+      // ==================== KRAFFA ====================
+      { brand: "KRAFFA", cat: "Монтажные пены профессиональные", title: "Пена монтажная всесезонная Kraffa Classik 65", file: "images/kraffa65vseseason.jpg", tintable: false, note: "Баллон 1000 мл (850–1000 г)", desc: "Профессиональная полиуретановая пена от −10 °C до +35 °C.", specs: ["Выход: 55–65 л"], details: { overview: "Низкое вторичное расширение, устойчивость к плесени и влаге." } },
+      { brand: "KRAFFA", cat: "Монтажные пены профессиональные", title: "Пена монтажная зимняя Kraffa Professional 65+", file: "images/kraffa65winter.png", tintable: false, note: "Баллон 1000 мл (850–1000 г)", desc: "Профессиональная зимняя пена от −18 °C до +30 °C.", specs: ["Высокий выход"], details: { overview: "Умеренное деформационное давление при отверждении." } }
+    ];
+
+    let activeBrand = "all";
+    let activeCat = "all";
+    let currentProduct = null;
+
+    const brandNav = document.getElementById("brandNav");
+    const catPills = document.getElementById("catPills");
+    const catalogSections = document.getElementById("catalogSections");
+    const countLabel = document.getElementById("countLabel");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+    const toggleDetailsBtn = document.getElementById("toggleDetailsBtn");
+    const orderCallBtn = document.getElementById("orderCallBtn");
+    const orderStatus = document.getElementById("orderStatus");
+    const modalDetails = document.getElementById("modalDetails");
+
+    function renderCats() {
+      const base = activeBrand === "all" ? PRODUCTS : PRODUCTS.filter(p => p.brand === activeBrand);
+      const cats = [...new Set(base.map(p => p.cat))];
+      catPills.innerHTML =
+        `<button class="cat-pill ${activeCat === 'all' ? 'active' : ''}" data-cat="all">Все категории</button>` +
+        cats.map(c => `<button class="cat-pill ${activeCat === c ? 'active' : ''}" data-cat="${c}">${c}</button>`).join("");
+    }
+
+    function renderSections() {
+      const filtered = PRODUCTS.filter(p => {
+        const okBrand = activeBrand === "all" || p.brand === activeBrand;
+        const okCat = activeCat === "all" || p.cat === activeCat;
+        return okBrand && okCat;
+      });
+      countLabel.textContent = `Показано: ${filtered.length}`;
+
+      const groups = [];
+      const map = new Map();
+      for (const item of filtered) {
+        const key = `${item.brand} — ${item.cat}`;
+        if (!map.has(key)) {
+          const g = { brand: item.brand, cat: item.cat, items: [] };
+          map.set(key, g);
+          groups.push(g);
+        }
+        map.get(key).items.push(item);
+      }
+
+      catalogSections.innerHTML = groups.map(g => `
+        <section class="category-section">
+          <div class="category-header">
+            <h2>${g.brand} • ${g.cat}</h2>
+            <span class="category-meta">Позиций: ${g.items.length}</span>
+          </div>
+          <div class="grid">
+            ${g.items.map(p => {
+              const idx = PRODUCTS.indexOf(p);
+              const vols = p.volumes ? `<div class="volumes-row">${p.volumes.map(v => `<span class="vol-chip">${v}</span>`).join("")}</div>` : "";
+              return `
+                <article class="card" onclick="openModal(${idx})">
+                  <div class="card-img-wrap">
+                    ${p.badge ? `<span class="badge badge-hit">${p.badge}</span>` : ""}
+                    ${p.orderOnly ? `<span class="badge badge-order">Под заказ</span>` : ""}
+                    <img src="${p.file}" alt="${p.title}" loading="lazy" onerror="this.outerHTML='<div class=\\'card-img-placeholder\\'>${p.brand}</div>'">
+                  </div>
+                  <div class="card-body">
+                    <span class="card-brand">${p.brand}</span>
+                    <h3 class="card-title">${p.title}</h3>
+                    ${vols}
+                    ${p.note ? `<span class="card-note">${p.note}</span>` : ""}
+                    <p class="card-desc">${p.desc}</p>
+                    <div class="card-footer"><span class="more-link">Подробнее →</span></div>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `).join("");
+    }
+
+    function buildDetailsHtml(d) {
+      if (!d) return "<p>Дополнительные сведения уточняйте у продавцов в магазине.</p>";
+      let out = "";
+      if (d.overview) out += `<h4>Описание</h4><p>${d.overview}</p>`;
+      if (d.application && d.application.length) out += `<h4>Область применения</h4><ul>${d.application.map(i => `<li>${i}</li>`).join("")}</ul>`;
+      if (d.usage && d.usage.length) out += `<h4>Особенности и нанесение</h4><ul>${d.usage.map(i => `<li>${i}</li>`).join("")}</ul>`;
+      if (d.tech && d.tech.length) out += `<h4>Технические данные</h4><table class="tech-table">${d.tech.map(([k,v]) => `<tr><td>${k}</td><td><strong>${v}</strong></td></tr>`).join("")}</table>`;
+      if (d.kit && d.kit.length) out += `<h4>Комплектация</h4><ul>${d.kit.map(i => `<li>${i}</li>`).join("")}</ul>`;
+      return out;
+    }
+
+    function openModal(idx) {
+      const p = PRODUCTS[idx];
+      currentProduct = p;
+      document.getElementById("modalImgWrap").innerHTML = `<img src="${p.file}" alt="${p.title}" onerror="this.outerHTML='<div class=\\'card-img-placeholder\\'>${p.brand}</div>'">`;
+      document.getElementById("modalBrand").textContent = p.brand;
+      document.getElementById("modalCat").textContent = p.cat;
+      document.getElementById("modalTitle").textContent = p.title;
+      document.getElementById("modalDesc").textContent = p.desc;
+
+      let html = "";
+      if (p.volumes && p.volumes.length) html += `<div><strong>Фасовки / объёмы:</strong> ${p.volumes.join(", ")}</div>`;
+      if (p.specs && p.specs.length) html += `<div><strong>Кратко:</strong><ul>${p.specs.map(s => `<li>${s}</li>`).join("")}</ul></div>`;
+      if (p.tintable) html += `<div style="margin-top:4px;"><strong>Колеровка:</strong> доступна в магазине (стоимость зависит от цвета).</div>`;
+      document.getElementById("modalSpecs").innerHTML = html;
+
+      modalDetails.innerHTML = buildDetailsHtml(p.details);
+      modalDetails.classList.remove("open");
+      toggleDetailsBtn.textContent = "Подробнее";
+      orderStatus.textContent = "";
+
+      orderCallBtn.style.display = p.brand === "ASPRO" ? "inline-flex" : "none";
+
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() { modalBackdrop.classList.remove("open"); }
+
+    orderCallBtn.addEventListener("click", async () => {
+      if (!currentProduct) return;
+      const text = `${currentProduct.title} — ${SHOP_PHONE}`;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(SHOP_PHONE);
+          orderStatus.textContent = `Номер ${SHOP_PHONE} скопирован для заказа «${currentProduct.title}».`;
+        } else {
+          orderStatus.textContent = `Для заказа позвоните: ${text}`;
+        }
+      } catch (e) {
+        orderStatus.textContent = `Для заказа позвоните: ${text}`;
+      }
+    });
+
+    toggleDetailsBtn.addEventListener("click", () => {
+      const isOpen = modalDetails.classList.toggle("open");
+      toggleDetailsBtn.textContent = isOpen ? "Скрыть детали" : "Подробнее";
+    });
+
+    brandNav.addEventListener("click", e => {
+      const btn = e.target.closest(".brand-tab");
+      if (!btn) return;
+      document.querySelectorAll(".brand-tab").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+      activeBrand = btn.dataset.brand;
+      activeCat = "all";
+      renderCats();
+      renderSections();
+    });
+
+    catPills.addEventListener("click", e => {
+      const btn = e.target.closest(".cat-pill");
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      renderCats();
+      renderSections();
+    });
+
+    modalClose.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    renderCats();
+    renderSections();
+  </script>
+</body>
+</html>
